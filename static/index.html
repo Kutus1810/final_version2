@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OpenShift Chatbot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenShift Chatbot · Kubernetes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <!-- small mark placeholder -->
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+        <circle cx="24" cy="24" r="10" fill="#c9190b" />
+      </svg>
+      <span class="brand-title">OpenShift Chatbot</span>
+    </div>
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌓</button>
+  </header>
+
+  <!-- Background hero with oversized logos (inline SVGs) -->
+  <section class="hero" aria-hidden="true">
+    <!-- stylized OpenShift-like ring -->
+    <svg class="bg-logo bg-openshift" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(100,100)">
+        <circle r="72" fill="none" stroke="#EE0000" stroke-width="22" stroke-linecap="round" stroke-dasharray="160 40" opacity="0.9" />
+      </g>
+    </svg>
+
+    <!-- stylized Kubernetes-like hex + wheel -->
+    <svg class="bg-logo bg-kubernetes" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(100,100)">
+        <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#326CE5" opacity="0.95" />
+        <circle r="32" fill="#0b1220" />
+        <g stroke="#7fb0ff" stroke-width="6" stroke-linecap="round" opacity="0.9">
+          <path d="M0,-32 L0,32" />
+          <path d="M-22,-22 L22,22" />
+          <path d="M22,-22 L-22,22" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="gradient-overlay"></div>
+  </section>
+
+  <!-- Chat card -->
+  <main class="container" role="main">
+    <section class="chat-card" aria-labelledby="title">
+      <h1 id="title" class="title">
+        <span class="title-icon">🔧</span> OPENSHIFT CHATBOT
+      </h1>
+      <p class="subtitle">
+        Ask for a keyword (e.g., <code>get</code> or <code>pvc</code>) to see related OpenShift and Kubernetes commands.
+      </p>
+
+      <div id="chat" class="chat" aria-live="polite" aria-label="Chat transcript"></div>
+
+      <form id="form" class="chat-form" aria-label="Send a message">
+        <label for="input" class="visually-hidden">Type your question</label>
+        <input id="input"
+               type="text"
+               placeholder="Ask e.g. get or pvc"
+               autocomplete="off"
+               aria-required="true" />
+        <button type="submit" class="btn-primary">
+          <span class="btn-text">Ask</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Powered by Kubernetes & OpenShift • UI by Harsh</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
